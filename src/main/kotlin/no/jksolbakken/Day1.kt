@@ -10,17 +10,17 @@ fun main() {
 private fun part1(input: List<Int>) =
     input.groupingBy { it }
         .eachCount()
-        .toList()
-        .sortedByDescending { it.second }
+        .entries
+        .sortedByDescending { it.value }
         .take(3)
-        .map { it.first }
-        .reduce { acc, n -> acc * n }
+        .map { it.key }
+        .reduce(Math::multiplyExact)
 
 private fun part2(input: List<Int>) =
     input.groupingBy { it }
         .eachCount()
-        .toList()
-        .sortedBy { it.second }
+        .entries
+        .sortedBy { it.value }
         .take(3)
-        .map { it.first }
-        .reduce { acc, n -> acc * n }
+        .map { it.key }
+        .reduce(Math::multiplyExact)
